@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07552d">
+<title>EVERGREEN</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#edf5ed;color:#123c27}
+header{background:#07552d;color:white;text-align:center;padding:20px}
+header h1{color:#e8c75a;letter-spacing:3px}
+.hero{min-height:220px;background:linear-gradient(#002c2470,#002c2470),url("evergreen-ship.jpg") center/cover;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:white;padding:20px}
+.hero h2{color:#f5d66c;font-size:28px;margin-bottom:10px}
+.container{max-width:900px;margin:auto;padding:16px}
+.balance{background:linear-gradient(135deg,#07552d,#159451);color:white;border-radius:14px;padding:22px;text-align:center;margin-bottom:20px}
+.balance h2{color:#f5d66c}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}
+.nav button{margin:0;padding:12px 5px;font-size:13px}
+button{border:none;background:#08733b;color:white;padding:11px 16px;border-radius:7px;cursor:pointer;font-weight:bold}
+button:disabled{background:#999}
+.page{display:none}
+.page.active{display:block}
+.section-title{text-align:center;margin:22px 0;color:#07552d}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.product,.panel{background:white;border:1px solid #d7e6d7;border-radius:13px;padding:16px;text-align:center;margin-bottom:12px}
+.product h3{color:#08733b;margin-bottom:10px}
+.product p{margin:8px 0;font-size:14px}
+.price{font-weight:bold;color:#b58a19;font-size:17px}
+input{width:100%;padding:13px;margin:9px 0;border:1px solid #b9d2bd;border-radius:7px}
+.panel button{width:100%;margin-top:10px}
+.notice{background:#fff8dc;padding:14px;margin-top:18px;border-radius:7px;font-size:13px}
+footer{background:#07552d;color:white;text-align:center;padding:22px;margin-top:25px}
+@media(max-width:400px){.products{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌿 EVERGREEN</h1>
+<p>Growing Together Towards a Better Future</p>
+</header>
+
+<section class="hero">
+<h2>EVERGREEN SHIPS</h2>
+<p>Sailing Towards Greater Opportunities</p>
+<p>🌅 Your Journey Begins Here 🚢</p>
+</section>
+
+<main class="container">
+
+<section class="balance">
+<h2>Welcome to Evergreen</h2>
+<p>Available Balance</p>
+<h2 id="balance">0 UGX</h2>
+</section>
+
+<nav class="nav">
+<button onclick="showPage('home')">🏠 Home</button>
+<button onclick="showPage('recharge')">💳 Recharge</button>
+<button onclick="showPage('withdrawals')">💰 Withdrawals</button>
+<button onclick="showPage('sails')">🚢 My Sails</button>
+<button onclick="showPage('account')">👤 Account</button>
+<button onclick="showPage('history')">📜 History</button>
+</nav>
+
+<section id="home" class="page active">
+<h2 class="section-title">🌿 OUR 10 PRODUCTS</h2>
+<div class="products" id="products"></div>
+<div class="notice">Product earnings and terms will be displayed only after the underlying business model has been verified.</div>
+</section>
+
+<section id="recharge" class="page">
+<h2 class="section-title">💳 Recharge Account</h2>
+<div class="panel">
+<p>Enter your deposit amount</p>
+<input type="number" id="depositAmount" placeholder="Amount in UGX">
+<input type="text" id="depositReference" placeholder="Payment transaction reference">
+<button onclick="submitDeposit()">SUBMIT RECHARGE</button>
+<p id="depositMessage"></p>
+</div>
+</section>
+
+<section id="withdrawals" class="page">
+<h2 class="section-title">💰 Withdrawals</h2>
+<div class="panel">
+<p>Enter withdrawal amount</p>
+<input type="number" id="withdrawAmount" placeholder="Amount in UGX">
+<input type="text" id="withdrawPhone" placeholder="Mobile Money number">
+<button onclick="submitWithdrawal()">REQUEST WITHDRAWAL</button>
+<p id="withdrawMessage"></p>
+</div>
+</section>
+
+<section id="sails" class="page">
+<h2 class="section-title">🚢 My Sails</h2>
+<div class="panel">
+<p>Your purchased Evergreen products will appear here after account and payment integration.</p>
+</div>
+</section>
+
+<section id="account" class="page">
+<h2 class="section-title">👤 My Account</h2>
+<div class="panel">
+<p>Username: <span id="username">Not connected</span></p>
+<p>Phone: <span id="phone">Not connected</span></p>
+<p>Account status: Not connected</p>
+</div>
+</section>
+
+<section id="history" class="page">
+<h2 class="section-title">📜 Transaction History</h2>
+<div class="panel">
+<p>Your recharge, withdrawal and purchase records will appear here after database integration.</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+<h3>🌿 EVERGREEN</h3>
+<p>Growing Together, Sailing Forward.</p>
+<p>© 2026 Evergreen</p>
+</footer>
+
+<script>
+const products=[
+{name:"Evergreen Starter",price:5000},
+{name:"Evergreen Silver",price:10000},
+{name:"Evergreen Gold",price:20000},
+{name:"Evergreen Diamond",price:30000},
+{name:"Evergreen Platinum",price:50000},
+{name:"Evergreen Royal",price:100000},
+{name:"Evergreen Business",price:150000},
+{name:"Evergreen Family",price:200000},
+{name:"Evergreen Premium",price:300000},
+{name:"Evergreen VIP",price:500000}
+];
+
+document.getElementById("products").innerHTML=products.map(p=>`
+<div class="product">
+<h3>${p.name}</h3>
+<p class="price">${p.price.toLocaleString()} UGX</p>
+<p>Duration: 50 Days</p>
+<p>Profit: Subject to verified product terms</p>
+<button disabled>Coming Soon</button>
+</div>`).join("");
+
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+function submitDeposit(){
+document.getElementById("depositMessage").textContent=
+"Payment processing is not yet connected. Please wait for official payment setup.";
+}
+
+function submitWithdrawal(){
+document.getElementById("withdrawMessage").textContent=
+"Withdrawal processing is not yet connected. Please wait for account setup.";
+}
+</script>
+
+</body>
+</html>
