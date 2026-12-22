@@ -471,21 +471,43 @@ function filterProducts(series,button){
  renderProducts(filtered,"productList");
 }
 
+
 function showPage(name,button){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- const page=document.getElementById(name);
- if(!page)return;
- page.classList.add("active");
+  // Hide all pages
+  document.querySelectorAll(".page").forEach(page=>{
+    page.classList.remove("active");
+  });
 
- document.querySelectorAll(".nav-item").forEach(b=>b.classList.remove("active"));
+  // Open selected page
+  const target=document.getElementById(name);
 
- if(button)button.classList.add("active");
- else{
-  const nav=document.querySelector('.nav-item[onclick*="showPage(\\''+name+'\\'"]');
-  if(nav)nav.classList.add("active");
- }
- window.scrollTo(0,0);
+  if(!target){
+    console.error("Page not found:",name);
+    return;
+  }
+
+  target.classList.add("active");
+
+  // Reset navigation
+  document.querySelectorAll(".nav-item").forEach(nav=>{
+    nav.classList.remove("active");
+  });
+
+  // Activate correct navigation button
+  if(button){
+    button.classList.add("active");
+  }else{
+    document.querySelectorAll(".nav-item").forEach(nav=>{
+      const action=nav.getAttribute("onclick") || "";
+      if(action.includes("showPage('"+name+"'")){
+        nav.classList.add("active");
+      }
+    });
+  }
+
+  window.scrollTo(0,0);
 }
+
 
 /* BANNER SLIDER */
 let currentSlide=0;
