@@ -1,1 +1,741 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4b260b">
+<title>SCj | Smart Poultry Ventures</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+:root {
+  --brown: #542609;
+  --dark: #351704;
+  --gold: #e9a51b;
+  --cream: #fff2d4;
+  --green: #24652c;
+}
+
+body {
+  background: #326a27;
+  color: var(--dark);
+}
+
+.app {
+  max-width: 500px;
+  min-height: 100vh;
+  margin: auto;
+  overflow: hidden;
+  position: relative;
+  padding-bottom: 85px;
+  background:
+    linear-gradient(180deg,
+      rgba(126,190,225,.25),
+      rgba(33,100,24,.35) 30%,
+      rgba(35,105,29,.82)),
+    linear-gradient(180deg,#a7d9f5 0%,#8acb57 35%,
+    #4e982d 70%,#23601e 100%);
+}
+
+/* HEADER */
+
+.header {
+  padding: 20px 15px;
+  background: linear-gradient(135deg,#fff2d5,#d5a64b);
+  border-bottom: 5px solid var(--gold);
+  text-align: center;
+  position: relative;
+}
+
+.logo {
+  font-size: 48px;
+  font-weight: 900;
+  color: #552607;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #b27b09;
+}
+
+.subtitle {
+  background: var(--brown);
+  color: white;
+  display: inline-block;
+  padding: 8px 22px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.online {
+  font-size: 12px;
+  color: green;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+/* MAIN */
+
+.content {
+  padding: 13px;
+}
+
+.card {
+  background: linear-gradient(135deg,#fff9e9,#f5dcae);
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  padding: 15px;
+  margin-bottom: 13px;
+  box-shadow: 0 4px 9px #183d1570;
+}
+
+.welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.welcome small {
+  color: #75502d;
+}
+
+.username {
+  font-size: 19px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.balance {
+  text-align: right;
+  border-left: 2px solid #aa793b;
+  padding-left: 13px;
+}
+
+.balance strong {
+  display: block;
+  font-size: 23px;
+  color: #7d3108;
+  margin-top: 5px;
+}
+
+/* STATISTICS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 7px;
+  margin-bottom: 13px;
+}
+
+.stat {
+  background: linear-gradient(#fff5dd,#e9c78e);
+  border: 2px solid var(--gold);
+  border-radius: 13px;
+  padding: 12px 5px;
+  text-align: center;
+  min-width: 0;
+}
+
+.stat .emoji {
+  font-size: 25px;
+}
+
+.stat p {
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.stat strong {
+  display: block;
+  font-size: 15px;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+
+.validity {
+  background: linear-gradient(90deg,#391900,#99520c,#391900);
+  border: 2px solid var(--gold);
+  color: white;
+  border-radius: 30px;
+  padding: 13px;
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+/* QUICK ACTIONS */
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.action {
+  background: linear-gradient(145deg,#fff9eb,#f0d49d);
+  border: 2px solid var(--gold);
+  border-radius: 15px;
+  padding: 13px 3px;
+  text-align: center;
+  color: var(--brown);
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 5px #173c1b70;
+}
+
+.action .emoji {
+  font-size: 30px;
+  display: block;
+  margin-bottom: 7px;
+}
+
+.action:active {
+  transform: scale(.96);
+}
+
+/* PRODUCTS */
+
+.section-title {
+  background: linear-gradient(90deg,#462006,#99510b,#462006);
+  color: white;
+  border: 2px solid var(--gold);
+  border-radius: 30px;
+  text-align: center;
+  padding: 12px;
+  font-size: 21px;
+  font-weight: 900;
+  margin-bottom: 14px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+
+.product {
+  background: linear-gradient(#fff8e6,#f1d49a);
+  border: 3px solid var(--gold);
+  border-radius: 17px;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 4px 8px #183b1970;
+}
+
+.product h3 {
+  background: linear-gradient(90deg,#542407,#a35a12);
+  color: white;
+  padding: 10px 3px;
+  font-size: 16px;
+}
+
+.product-image {
+  height: 105px;
+  background:
+    linear-gradient(180deg,#a4d5ed,#c8e5a2 55%,#4c982f);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+  border-bottom: 2px solid var(--gold);
+}
+
+.product-info {
+  padding: 10px 5px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.product-info b {
+  color: #7a310d;
+}
+
+.product-info .daily {
+  color: #17622b;
+}
+
+.product-info .total {
+  color: #49240c;
+}
+
+.invest-btn {
+  display: block;
+  width: calc(100% - 12px);
+  margin: 0 6px 9px;
+  padding: 10px 3px;
+  background: linear-gradient(#99510c,#4b2106);
+  color: white;
+  border: 2px solid #eab638;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* OTHER SCREENS */
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+.form-title {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: var(--brown);
+}
+
+.field {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #c79b54;
+  border-radius: 9px;
+  margin-bottom: 12px;
+  background: white;
+  font-size: 15px;
+}
+
+.main-btn {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(#9b5b17,#492105);
+  border: 2px solid var(--gold);
+  border-radius: 25px;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.notice {
+  padding: 12px;
+  background: #fff0c9;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+.empty {
+  text-align: center;
+  padding: 35px 10px;
+  color: #76512b;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 500px;
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  background: linear-gradient(#fff3d8,#d6ad70);
+  border: 3px solid var(--gold);
+  border-radius: 22px 22px 0 0;
+  z-index: 100;
+  padding: 8px 2px;
+}
+
+.nav-item {
+  border: none;
+  background: transparent;
+  color: var(--brown);
+  font-size: 10px;
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+  padding: 5px 1px;
+}
+
+.nav-item span {
+  display: block;
+  font-size: 23px;
+  margin-bottom: 4px;
+}
+
+.nav-item.active {
+  background: var(--brown);
+  color: white;
+  border-radius: 12px;
+}
+
+.footer {
+  text-align: center;
+  color: white;
+  font-weight: bold;
+  padding: 20px 5px;
+  text-shadow: 1px 2px 3px #222;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="header">
+  <div class="logo">🐓 SC<span>j</span></div>
+  <div class="subtitle">SMART POULTRY VENTURES</div>
+  <div class="online">🟢 ONLINE</div>
+</header>
+
+<main class="content">
+
+<!-- HOME -->
+
+<section class="screen active" id="home">
+
+<div class="card welcome">
+  <div>
+    <small>Welcome back,</small>
+    <div class="username" id="username">Member</div>
+    <small>⭐ Registered Member</small>
+  </div>
+
+  <div class="balance">
+    Balance
+    <strong id="balance">0 pts</strong>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="emoji">🏆</div>
+    <p>Total Earnings</p>
+    <strong id="earnings">0 pts</strong>
+  </div>
+
+  <div class="stat">
+    <div class="emoji">🐓</div>
+    <p>Active Poultries</p>
+    <strong id="activeCount">0</strong>
+  </div>
+
+  <div class="stat">
+    <div class="emoji">🎁</div>
+    <p>Daily Bonus</p>
+    <strong id="dailyBonus">0 pts</strong>
+  </div>
+</div>
+
+<div class="validity">
+  ⏳ Package Validity: <span id="validity">0 Days Left</span>
+</div>
+
+<div class="actions">
+
+  <button class="action" onclick="showScreen('recharge')">
+    <span class="emoji">💳</span>Recharge
+  </button>
+
+  <button class="action" onclick="showScreen('withdrawal')">
+    <span class="emoji">💰</span>Withdrawal
+  </button>
+
+  <button class="action" onclick="showScreen('history')">
+    <span class="emoji">📋</span>History
+  </button>
+
+  <button class="action" onclick="showScreen('account')">
+    <span class="emoji">👤</span>Account
+  </button>
+
+  <button class="action" onclick="showScreen('rewards')">
+    <span class="emoji">🎁</span>Rewards
+  </button>
+
+  <button class="action" onclick="showScreen('poultries')">
+    <span class="emoji">🐔</span>My Poultries
+  </button>
+
+</div>
+
+<div class="section-title">⭐ OUR PRODUCTS (1–8) ⭐</div>
+
+<div class="products" id="products"></div>
+
+<div class="footer">
+  🌿 Grow Together... Earn More... 🐓
+</div>
+
+</section>
+
+<!-- RECHARGE -->
+
+<section class="screen" id="recharge">
+  <div class="card">
+    <div class="form-title">💳 Recharge Account</div>
+
+    <input class="field" id="rechargeAmount"
+      type="number" min="1" placeholder="Enter recharge amount">
+
+    <button class="main-btn" onclick="demoMessage('Recharge')">
+      Continue Recharge
+    </button>
+
+    <div class="notice">
+      Recharge requests will be connected to the payment backend.
+    </div>
+  </div>
+</section>
+
+<!-- WITHDRAWAL -->
+
+<section class="screen" id="withdrawal">
+  <div class="card">
+    <div class="form-title">💰 Withdrawal</div>
+
+    <input class="field" id="withdrawAmount"
+      type="number" min="1" placeholder="Enter withdrawal amount">
+
+    <input class="field" id="phone"
+      type="tel" placeholder="Mobile Money Number">
+
+    <button class="main-btn" onclick="demoMessage('Withdrawal')">
+      Submit Withdrawal
+    </button>
+
+    <div class="notice">
+      Withdrawals will be processed after backend integration.
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+
+<section class="screen" id="history">
+  <div class="card">
+    <div class="form-title">📋 Transaction History</div>
+    <div class="empty" id="historyList">
+      No transactions found yet.
+    </div>
+  </div>
+</section>
+
+<!-- ACCOUNT -->
+
+<section class="screen" id="account">
+  <div class="card">
+    <div class="form-title">👤 My Account</div>
+
+    <p>Username: <b id="accountUsername">Member</b></p>
+    <br>
+    <p>Account Status: <b>Demo</b></p>
+    <br>
+    <p>Account Balance: <b id="accountBalance">0 pts</b></p>
+
+    <div class="notice">
+      Account information will be loaded from the database after authentication is connected.
+    </div>
+  </div>
+</section>
+
+<!-- REWARDS -->
+
+<section class="screen" id="rewards">
+  <div class="card">
+    <div class="form-title">🎁 My Rewards</div>
+    <div class="empty">
+      🎁<br><br>
+      Your rewards will appear here.
+    </div>
+  </div>
+</section>
+
+<!-- MY POULTRIES -->
+
+<section class="screen" id="poultries">
+  <div class="card">
+    <div class="form-title">🐓 My Poultries</div>
+    <div id="myPoultries" class="empty">
+      No poultry packages purchased yet.
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- NAVIGATION -->
+
+<nav class="bottom-nav">
+
+<button class="nav-item active" onclick="showScreen('home',this)">
+  <span>🏠</span>Home
+</button>
+
+<button class="nav-item" onclick="showScreen('rewards',this)">
+  <span>🎁</span>Rewards
+</button>
+
+<button class="nav-item" onclick="demoMessage('Team')">
+  <span>👥</span>Team
+</button>
+
+<button class="nav-item" onclick="demoMessage('Support')">
+  <span>🎧</span>Support
+</button>
+
+<button class="nav-item" onclick="showScreen('account',this)">
+  <span>👤</span>Account
+</button>
+
+</nav>
+
+</div>
+
+<script>
+
+// SCj PRODUCTS
+
+const products = [
+ {level:1, points:2500, daily:500, total:22500},
+ {level:2, points:5000, daily:1000, total:45000},
+ {level:3, points:10000, daily:2000, total:90000},
+ {level:4, points:15000, daily:3000, total:135000},
+ {level:5, points:25000, daily:5000, total:225000},
+ {level:6, points:50000, daily:10000, total:450000},
+ {level:7, points:100000, daily:20000, total:900000},
+ {level:8, points:250000, daily:50000, total:2250000}
+];
+
+let purchases = [];
+let balance = 0;
+let earnings = 0;
+
+// FORMAT NUMBERS
+
+function formatNumber(number) {
+ return Number(number).toLocaleString("en-US");
+}
+
+// DISPLAY PRODUCTS
+
+function renderProducts() {
+
+ const container = document.getElementById("products");
+
+ container.innerHTML = products.map(p => `
+  <div class="product">
+
+    <h3>🐓 Level ${p.level}</h3>
+
+    <div class="product-image">🐔🥚</div>
+
+    <div class="product-info">
+      <b>Points: ${formatNumber(p.points)}</b><br>
+      <b class="daily">Daily: ${formatNumber(p.daily)}</b><br>
+      <b class="total">Total: ${formatNumber(p.total)}</b><br>
+      📅 45 Days
+    </div>
+
+    <button class="invest-btn"
+      onclick="buyProduct(${p.level})">
+      Invest Now
+    </button>
+
+  </div>
+ `).join("");
+
+}
+
+// DEMO PRODUCT ACTION
+
+function buyProduct(level) {
+
+ const p = products.find(item => item.level === level);
+
+ alert(
+   "Level " + level +
+   "\nPoints: " + formatNumber(p.points) +
+   "\nDaily Bonus: " + formatNumber(p.daily) +
+   "\nValidity: 45 Days\n\n" +
+   "Purchase is not active yet. Backend integration is required."
+ );
+
+}
+
+// NAVIGATION
+
+function showScreen(screen, button) {
+
+ document.querySelectorAll(".screen").forEach(s => {
+   s.classList.remove("active");
+ });
+
+ const selected = document.getElementById(screen);
+
+ if(selected) selected.classList.add("active");
+
+ document.querySelectorAll(".nav-item").forEach(n => {
+   n.classList.remove("active");
+ });
+
+ if(button) {
+   button.classList.add("active");
+ } else if(screen === "home") {
+   document.querySelector(".nav-item").classList.add("active");
+ }
+
+ window.scrollTo(0,0);
+
+}
+
+// DEMO NOTICE
+
+function demoMessage(name) {
+ alert(name + " section will be connected to the SCj backend.");
+}
+
+// DEMO FORMS
+
+function demoMessageForm(name) {
+ alert(name + " backend is not connected yet.");
+}
+
+// UPDATE DISPLAY
+
+function updateDashboard() {
+
+ document.getElementById("balance").textContent =
+   formatNumber(balance) + " pts";
+
+ document.getElementById("earnings").textContent =
+   formatNumber(earnings) + " pts";
+
+ document.getElementById("accountBalance").textContent =
+   formatNumber(balance) + " pts";
+
+ document.getElementById("activeCount").textContent =
+   purchases.length;
+
+ document.getElementById("accountUsername").textContent =
+   document.getElementById("username").textContent;
+
+}
+
+renderProducts();
+updateDashboard();
+
+</script>
+
+</body>
+</html>
+
